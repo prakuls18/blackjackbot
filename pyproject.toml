@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blackjack-screen-advisor"
+version = "0.1.0"
+description = "Local advise-only blackjack screen advisor with composition-aware EV calculations."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Blackjack Advisor" }]
+dependencies = []
+
+[project.optional-dependencies]
+vision = [
+  "mss>=9.0",
+  "opencv-python>=4.9",
+  "numpy>=1.26",
+  "Pillow>=10.0",
+]
+ui = [
+  "PySide6>=6.7",
+]
+yaml = [
+  "PyYAML>=6.0",
+]
+dev = [
+  "pytest>=8.0",
+]
+all = [
+  "mss>=9.0",
+  "opencv-python>=4.9",
+  "numpy>=1.26",
+  "Pillow>=10.0",
+  "PySide6>=6.7",
+  "PyYAML>=6.0",
+]
+
+[project.scripts]
+blackjack-bot = "blackjack_bot.main:main"
+
+[tool.setuptools.packages.find]
+include = ["blackjack_bot*"]
+
